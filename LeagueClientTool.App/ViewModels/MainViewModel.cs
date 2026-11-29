@@ -20,6 +20,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ILeagueCustomRequestService _customRequestService;
     private readonly IFriendToolsService _friendToolsService;
     private readonly IClientToolsService _clientToolsService;
+    private bool _hasLoadedRiotIdInputs;
 
     public ObservableCollection<NavigationItem> NavigationItems { get; } =
     [
@@ -182,8 +183,14 @@ public sealed partial class MainViewModel : ObservableObject
                     ? $"{gameName}#{tagLine}"
                     : ReadString(summoner, "displayName") ?? "Connected player";
                 PlayerLevel = ReadString(summoner, "summonerLevel") ?? "—";
-                GameNameInput = gameName ?? string.Empty;
-                TagLineInput = tagLine ?? string.Empty;
+                // Seed the editable fields once. Periodic/manual connection refreshes must not
+                // overwrite a Riot ID the user is currently typing or has prepared to submit.
+                if (!_hasLoadedRiotIdInputs)
+                {
+                    GameNameInput = gameName ?? string.Empty;
+                    TagLineInput = tagLine ?? string.Empty;
+                    _hasLoadedRiotIdInputs = true;
+                }
             }
             catch (HttpRequestException)
             {
