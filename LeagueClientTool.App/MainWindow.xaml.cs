@@ -270,18 +270,12 @@ public partial class MainWindow : Window
 
     private async void OnClearChallengeTokensClick(object sender, RoutedEventArgs e)
     {
-        if (Confirm("Clear all equipped challenge tokens from your profile?", "Clear challenge tokens"))
-        {
-            await _viewModel.ClearChallengeTokensCommand.ExecuteAsync(null);
-        }
+        await _viewModel.ClearChallengeTokensCommand.ExecuteAsync(null);
     }
 
     private async void OnCopyFirstChallengeTokenClick(object sender, RoutedEventArgs e)
     {
-        if (Confirm("Copy the first equipped challenge token into all three slots?", "Copy challenge token"))
-        {
-            await _viewModel.CopyFirstChallengeTokenCommand.ExecuteAsync(null);
-        }
+        await _viewModel.CopyFirstChallengeTokenCommand.ExecuteAsync(null);
     }
 
     private async void OnAcceptAllFriendRequestsClick(object sender, RoutedEventArgs e)
