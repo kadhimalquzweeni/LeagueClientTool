@@ -2,8 +2,9 @@
 A Windows desktop application for customising your League of Legends client
 
 ## UI Preview
-<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/0216bfd3-4a52-4012-8508-e1444f44242f" />
-<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/ef1e1071-a40f-4001-93ea-714c289b7229" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/5f5a2c28-6b68-4bdc-807b-196ecb622d1c" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/7ed3d500-2f56-42e2-ba7e-1caa95698ba0" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/d9124244-7a27-4121-8b92-e47665b41866" />
 
 # Features
 
