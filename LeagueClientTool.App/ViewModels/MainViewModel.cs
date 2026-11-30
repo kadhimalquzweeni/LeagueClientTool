@@ -347,7 +347,7 @@ public sealed partial class MainViewModel : ObservableObject
                 CustomRequestEndpoint,
                 CustomRequestBody);
             CustomRequestStatus = $"HTTP {result.StatusCode?.ToString() ?? "—"} · {(result.Success ? "Success" : "Failed")}";
-            CustomRequestResponseBody = result.ResponseBody ?? result.Message;
+            CustomRequestResponseBody = FormatJsonResponse(result.ResponseBody ?? result.Message);
             OperationMessage = result.Message;
         }
         catch (Exception exception)
@@ -374,7 +374,7 @@ public sealed partial class MainViewModel : ObservableObject
             ProfileResponseStatus = result.StatusCode is int statusCode
                 ? $"HTTP {statusCode} · {(result.Success ? "Success" : "Failed")}"
                 : (result.Success ? "Success" : "Failed");
-            ProfileResponseBody = result.ResponseBody ?? string.Empty;
+            ProfileResponseBody = FormatJsonResponse(result.ResponseBody ?? string.Empty);
             IsProfileResponseVisible = !string.IsNullOrWhiteSpace(ProfileResponseBody);
         }
         catch (Exception exception)
@@ -486,6 +486,26 @@ public sealed partial class MainViewModel : ObservableObject
         catch (Exception exception)
         {
             OperationMessage = $"Could not load {champion.ChampionName} skins: {exception.Message}";
+        }
+    }
+
+
+    private static string FormatJsonResponse(string responseBody)
+    {
+        if (string.IsNullOrWhiteSpace(responseBody))
+            return string.Empty;
+
+        try
+        {
+            using JsonDocument document = JsonDocument.Parse(responseBody);
+            return JsonSerializer.Serialize(
+                document.RootElement,
+                new JsonSerializerOptions { WriteIndented = true });
+        }
+        catch (JsonException)
+        {
+            // Keep plain-text and non-JSON error responses readable as returned.
+            return responseBody;
         }
     }
 
